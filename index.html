@@ -2218,7 +2218,7 @@
          ========================================================================== -->
     <script>
         // ── CONTROLE AUTOMÁTICO DE VERSÃO & LIMPEZA DE CACHE ──
-        const APP_BUILD_VERSION = '2026.10.25_auni_telemetria_v1';
+        const APP_BUILD_VERSION = '2026.11.30_auni_reserva10_v1';
         try {
             const lastVer = localStorage.getItem('auni_app_version');
             if (lastVer !== APP_BUILD_VERSION) {
@@ -4146,10 +4146,10 @@
             }
         }
 
-        // ── REGRA OFICIAL DE VAGAS + 50% CADASTRO DE RESERVA ──
+        // ── REGRA OFICIAL DE VAGAS + 10% CADASTRO DE RESERVA ──
         function calcularVagasNucleo(n) {
             const vagasBase = Math.max(0, parseInt(n?.vagas ?? n?.capacidade ?? 100, 10) || 100);
-            const vagasReserva = Math.ceil(vagasBase * 0.50);
+            const vagasReserva = Math.ceil(vagasBase * 0.10);
             const vagasTotais = vagasBase + vagasReserva;
             const inscritos = Math.max(0, parseInt(n?.inscritos ?? n?.matriculados ?? n?.total_inscritos ?? 0, 10) || 0);
             const vagasRegularesRestantes = Math.max(0, vagasBase - inscritos);
@@ -4204,7 +4204,7 @@
 
                 card.addEventListener('click', () => {
                     if (esgotadoParaAluno) {
-                        alert(`O núcleo "${bairroNome}" atingiu o limite máximo de vagas (${infoVagas.inscritos}/${infoVagas.vagasTotais}, incluindo 50% de reserva). Por favor, selecione outro núcleo.`);
+                        alert(`O núcleo "${bairroNome}" atingiu o limite máximo de vagas (${infoVagas.inscritos}/${infoVagas.vagasTotais}, incluindo 10% de reserva). Por favor, selecione outro núcleo.`);
                         return;
                     }
                     document.querySelectorAll('.nucleo-square-tile').forEach(c => c.classList.remove('selected'));
@@ -4392,7 +4392,7 @@
                         const matOriginal = (currentMatriculasList || []).find(m => String(m.id) === String(payload.id) || String(m.matricula) === String(payload.id)) || window._ultimoPayloadMatricula;
                         const mesmoNucleoJaMatriculado = isEdicao && matOriginal && String(matOriginal.nucleo_id) === String(nucleoAlvoId);
                         if (info.esgotado && !mesmoNucleoJaMatriculado) {
-                            alert(`Não foi possível concluir a matrícula: As vagas para o núcleo "${nAlvo.nome || 'selecionado'}" estão totalmente esgotadas (${info.inscritos}/${info.vagasTotais}, incluindo 50% de cadastro de reserva).\n\nPor favor, selecione outro núcleo.`);
+                            alert(`Não foi possível concluir a matrícula: As vagas para o núcleo "${nAlvo.nome || 'selecionado'}" estão totalmente esgotadas (${info.inscritos}/${info.vagasTotais}, incluindo 10% de cadastro de reserva).\n\nPor favor, selecione outro núcleo.`);
                             btnSubmit.disabled = false;
                             btnSubmit.innerHTML = '<i data-lucide="check-circle" style="width:18px;height:18px;"></i> <span id="btnSubmitEnrollText">' + (isEdicao ? 'Salvar Alterações' : 'Concluir Matrícula') + '</span>';
                             if (window.lucide) lucide.createIcons();
@@ -4691,7 +4691,7 @@
                     const matOrig = (currentMatriculasList || []).find(m => String(m.id) === String(matEditId)) || window._ultimoPayloadMatricula;
                     const mesmoNucleo = modoEdicaoAtivo && matOrig && String(matOrig.nucleo_id) === String(nId);
                     if (infoVagas.esgotado && !mesmoNucleo) {
-                        alert(`Atenção: O núcleo "${nAlvo.nome || 'selecionado'}" atingiu a capacidade máxima (${infoVagas.inscritos}/${infoVagas.vagasTotais}, incluindo 50% de reserva). Escolha outro núcleo.`);
+                        alert(`Atenção: O núcleo "${nAlvo.nome || 'selecionado'}" atingiu a capacidade máxima (${infoVagas.inscritos}/${infoVagas.vagasTotais}, incluindo 10% de reserva). Escolha outro núcleo.`);
                         return false;
                     }
                 }
